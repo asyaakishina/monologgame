@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФразоЛаб · ОГЭ монологи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f121c 0%, #1b2130 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-wrapper {
+            max-width: 880px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 56px;
+            padding: 28px 28px 32px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: all 0.2s ease;
+        }
+
+        /* шапка */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 0 6px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 6px rgba(100, 180, 255, 0.3));
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #c0d9ff, #a0c4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .score-box {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 60px;
+            padding: 8px 20px 8px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            color: #eef3ff;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        .score-box span {
+            color: #f7d44a;
+            font-weight: 700;
+            font-size: 22px;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        /* карточка монолога */
+        .monologue-card {
+            background: rgba(22, 28, 44, 0.7);
+            border-radius: 40px;
+            padding: 28px 28px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.3);
+            margin-bottom: 24px;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            background: rgba(80, 140, 255, 0.18);
+            color: #b8d0ff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 4px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(80, 140, 255, 0.2);
+            margin-bottom: 16px;
+        }
+
+        .monologue-text {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #e6edfc;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 18px 22px;
+            border-radius: 28px;
+            border-left: 4px solid #4a7aff;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 360px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #3a4b70 transparent;
+        }
+
+        .monologue-text::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .monologue-text::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .monologue-text::-webkit-scrollbar-thumb {
+            background: #3a4b70;
+            border-radius: 10px;
+        }
+
+        /* контролы */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0 12px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d6e2ff;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(6px);
+            letter-spacing: 0.2px;
+            flex: 1 0 auto;
+            justify-content: center;
+            min-width: 130px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #3d6aff, #2b4ad0);
+            border: 1px solid #5a7eff;
+            color: white;
+            box-shadow: 0 8px 18px -6px rgba(50, 90, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #4f7aff, #3458e6);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px #2a4ad0;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(145deg, #2bc48a, #1e9e70);
+            border: 1px solid #3dda9c;
+            color: white;
+            box-shadow: 0 8px 18px -6px rgba(30, 180, 110, 0.3);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(145deg, #38d696, #25b07c);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            filter: grayscale(0.3);
+        }
+
+        .hint-area {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 30px;
+            padding: 12px 20px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 15px;
+            color: #9bb0d9;
+            border: 1px dashed rgba(255, 255, 255, 0.05);
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hint-area strong {
+            color: #e0ecff;
+            font-weight: 500;
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            gap: 10px;
+            color: #7e93bb;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4a7aff, #a0c4ff);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .badge-counter {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        /* адаптив */
+        @media (max-width: 580px) {
+            .game-wrapper {
+                padding: 18px 14px;
+            }
+            .header {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .brand-name {
+                font-size: 20px;
+            }
+            .monologue-text {
+                font-size: 15px;
+                padding: 14px 16px;
+                max-height: 280px;
+            }
+            .btn {
+                font-size: 14px;
+                padding: 10px 18px;
+                min-width: 100px;
+            }
+            .score-box {
+                font-size: 15px;
+                padding: 6px 14px;
+            }
+        }
+
+        /* анимация появления */
+        .fade-in {
+            animation: fadeSlide 0.3s ease-out;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0.3;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-wrapper" id="app">
+    <div class="header">
+        <div class="brand">
+            <span class="brand-icon">🧪</span>
+            <span class="brand-name">ФразоЛаб</span>
+        </div>
+        <div class="score-box">
+            🏆 <span id="scoreDisplay">0</span>
+        </div>
+    </div>
+
+    <!-- карточка монолога -->
+    <div class="monologue-card fade-in" id="monologueCard">
+        <div class="topic-tag" id="topicTag">Тема</div>
+        <div class="monologue-text" id="monologueText">
+            Нажмите «Новый монолог», чтобы начать.
+        </div>
+    </div>
+
+    <!-- кнопки -->
+    <div class="action-bar">
+        <button class="btn btn-primary" id="newMonologueBtn">🎲 Новый монолог</button>
+        <button class="btn btn-success" id="markLearnedBtn">✅ Выучено +1</button>
+        <button class="btn btn-secondary" id="resetProgressBtn">🔄 Сброс</button>
+    </div>
+
+    <!-- подсказка / статус -->
+    <div class="hint-area" id="hintArea">
+        <span>💡</span> <span id="hintText">Нажмите «Новый монолог» — тренируйте запоминание!</span>
+    </div>
+
+    <!-- прогресс -->
+    <div class="progress-indicator">
+        <span class="badge-counter" id="progressLabel">0 / 0</span>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <span id="percentLabel">0%</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- ДАННЫЕ: все монологи из файла (30 штук) ----------
+        const monologues = [
+            { topic: "My School (typical day)", text: "I'm going to give a talk about my school. Well, my typical school day is very busy. It starts at 8 AM and finishes at 2:30 PM. I have six or seven lessons every day. Talking about my favourite subject, it is English. it is useful for my future career. What I like most about my school is the friendly atmosphere and my classmates. We often help each other. To tell the truth, my attitude to school life is positive. Sometimes I feel tired, but I enjoy learning new things. It prepares me for adult life. That's all I want to tell you about my school life." },
+            { topic: "Conflicts with Friends", text: "I'm going to give a talk about conflicts with friends. Well, teenagers often have conflicts because of misunderstandings or different opinions. Sometimes they feel jealous or stressed, and that leads to arguments. Personally, I usually have conflicts with my friends about small things like spending free time. We can argue about hobbies or homework. To tell you the truth, I try to talk about my feelings to make up. Usually, we apologize and agree to respect each other. I think my attitude to conflicts is positive. They teach us to communicate and make our friendship stronger. That's all I want to tell you about conflicts with friends." },
+            { topic: "School Holidays", text: "I'm going to give a talk about my school holidays. To start with, I have school holidays four times a year. They are in autumn, winter, spring and summer. To tell the truth, I would make summer holidays longer because the weather is great. During summer I can travel and hang out with my friends all day. What I enjoy doing during school holidays is meeting with friends. I also love watching movies and learning new skills. My attitude to school holidays is extremely positive. I can relax and forget about school problems. That's all I want to tell you about my school holidays." },
+            { topic: "Travelling in Russia", text: "I'm going to give a talk about travelling. Well, people like travelling in Russia because it is huge and diverse. You can see mountains, seas, forests and big cities or small towns. Speaking about the most popular means of transport for travelling in Russia, it is the train. Trains are comfortable and cheap. You can enjoy beautiful views from the window. To tell the truth, I would like to visit Lake Baikal. It is the deepest lake in the world. I also dream of seeing Saint Petersburg with its beautiful canals and museums. Well, my attitude to travelling is positive. Every journey gives me new emotions. That's all I want to tell you about travelling." },
+            { topic: "Hobbies & Creativity", text: "I'm going to give a talk about hobbies. Well, having a hobby is important because it helps people relax and develop new skills. Also, people can make new interesting friends. Speaking about my hobby, it is drawing and painting. I have been doing it for four years. I love creating pictures of nature. Well, I spend about 5 or 6 hours on my hobby every week. I paint and draw mainly at weekends. Creative hobbies are fantastic for expressing feelings. They also improve your imagination and make you more patient. My attitude to creative hobbies is positive. I can show my emotions. That's all I want to tell you about hobbies." },
+            { topic: "Reading Books", text: "I'm going to give a talk about reading books. Well, reading is not very popular with teenagers nowadays because of social media and video games. Many teens prefer watching short videos instead of reading long books. Personally, I like reading fantasy and adventure novels. They are full of magic and develop my imagination. Actually, many people prefer e-books to paper books because e-books are light. You can download thousands of books on one small device. As for my attitude to reading, it is positive. Reading improves vocabulary and makes us smart. That's all I want to tell you about reading books." },
+            { topic: "Enjoy Travelling (general)", text: "I'm going to give a talk about travelling. Well, most people enjoy travelling because they can relax and forget about problems. Also, they can discover new cultures, food and traditions. Actually, while travelling, people like taking photos and trying local dishes. Some people enjoy visiting famous sights and museums. Personally, I would love to go to Sochi because it has both mountains and the Black Sea. I want to see the Olympic Park and walk along the beautiful coastline. Besides, Sochi has warm weather and many outdoor activities. Well, my attitude to travelling is positive. Travelling gives me new emotions and creates lifelong memories. That's all I want to tell you about travelling." },
+            { topic: "Keeping Fit & Sport", text: "I'm going to give a talk about keeping fit. Well, doing sport is very important for modern teenagers because they sit all the time at school and at home. Sport makes their body strong and mind healthy. Actually, besides sport, young people can do morning exercises. Also, teenagers eat healthy. Speaking about my free time, I enjoy playing basketball with my friends and jogging in the park. I also like yoga because it helps me relax. Personally, my attitude to doing sports activities is very positive. I try to be active every day.Sport gives me positive emotions. That's all I want to tell you about keeping fit." },
+            { topic: "Family Role", text: "I'm going to give a talk about family. Well, family plays an important role in every person's life because it gives support. When I have problems, my family is always ready to help me. Actually, a typical Russian family is big. There are usually two parents, children, grandparents. Moreover, other relatives live nearby. Personally, I feel closest to my mother because she always helps me. She gives me good advice and cheers me up when I am sad. Well, my attitude to having a big family is very positive. Big families are full of support. That's all I want to tell you about family." },
+            { topic: "Animals & Zoos", text: "I'm going to give a talk about animals. Well, in my region, there are wild animals like foxes, hares, and squirrels. I often see squirrels in the park near my house. To my mind, keeping a wild animal as a pet is a bad idea because they need special care and space. Wild animals can be dangerous. Actually, people build zoos in cities and towns to protect endangered species. Zoos help children see exotic animals that they would never see. Well, my attitude to zoos is positive. I like zoos because animals are safe. Good zoos focus on education. That's all I want to tell you about animals." },
+            { topic: "Useful Subjects & Future", text: "I'm going to give a talk about my school. Well, my typical school day is very busy. It starts at 8 AM and finishes at 2:30 PM. I have six or seven lessons every day. To be honest, the most useful subjects for my future are IT and Maths because they are needed for my future job. I'd like to be an IT specialist. Actually, when I leave school, I am going to enter a university to study programming or design. Also, I want to find work to develop skills necessary for my future. Well, my attitude to school life is mostly positive. I try to enjoy every day and prepare for my future life. After all, school gives me knowledge and friends for life. That's all I want to tell you about my school." },
+            { topic: "Classroom vs Online", text: "I'm going to give a talk about my school life. My weekday is quite busy. I wake up at 7 AM, go to school, then do homework and have dinner. Personally, what I like most about my school is teachers. They are always helpful and kind. I also like my classmates because we have a lot of fun together. Actually, I definitely prefer classroom learning to online learning. In the classroom, I can work in teams and feel my classmates' emotions. Well, my attitude to my school life is positive. School teaches me responsibility and develops my communicative skills. That's all I want to tell you about my school life." },
+            { topic: "Shopping & Online", text: "I'm going to give a talk about shopping. Well, many people enjoy shopping because it is a way to relax. Shopping can be a social activity that makes them feel happy. Personally, I like shopping with my best friend because we can share opinions and have fun together. She gives me honest advice about clothes and shoes. Actually, I enjoy shopping for gadgets, books and sportswear. However, I dislike shopping for formal clothes like suits because they are expensive and boring. Well, my attitude to online shopping is positive because it's fast and convenient. I can buy what I want anywhere and anytime. That's all I want to tell you about shopping." },
+            { topic: "Sports Clubs at School", text: "I'm going to give a talk about sports. Well, a lot of young people do sports nowadays because they want to be healthy and fit. Sport also helps to new emotions. Actually, in my school, there are sports clubs like basketball, volleyball and table tennis. We also have a football team that competes with other schools. Personally, I do morning exercises and go to the swimming pool every Sunday to keep fit. I also try to eat healthy food. Well, my attitude to doing sports activities is very positive. Sport gives me energy and makes life better. That's all I want to tell you about sports." },
+            { topic: "Environmental Problems", text: "I'm going to give a talk about environmental problems. Well, people worry about environmental problems because pollution destroys our health. Global warming changes our climate and harms nature. Actually, in the place where I live, the most serious problem is air pollution from cars and factories. Sometimes there are a lot of traffic jams every day, especially in summer. As for improving the ecological situation, young people can collect rubbish and plant trees. They can also use less plastic bags and bottles. Well, my attitude to environmental problems is serious. I try to sort my rubbish and turn off lights when I leave the room. That's all I want to tell you about environmental problems." },
+            { topic: "Best Season & Transport", text: "I'm going to give a talk about travelling. Well, most people like travelling because it brings new emotions. It helps them forget about daily problems and relax. In my opinion, summer is the best season for travelling because the weather is warm and sunny. You can swim, hike and have picnics with family and friends. Actually, the best means of transport for travelling is the plane. It is fast and comfortable. Well, my attitude to travelling is positive. Travelling gives me new emotions. I always feel great after every trip. That's all I want to tell you about travelling." },
+            { topic: "Subjects for Exams", text: "I'm going to give a talk about my school. Well, what I like most about my school is my teachers. They are always kind and ready to help me. Actually, I usually have 6 or 7 lessons every day. We don't go to school on Saturday. Personally, for my exams, I have chosen English and IT. They will help me in my future career because I want to be an IT specialist. Well, my attitude to the number of subjects we have to learn is positive. I think the school programme is nice. I'm happy that I don't go to school at weekends. That's all I want to tell you about my school." },
+            { topic: "Free Time & Sunday", text: "I'm going to give a talk about my free time. Well, I don't have a lot of free time because of homework and extra classes. Usually I have one or two free hours on weekdays. What I enjoy doing in my free time is listening to music and playing video games. I also like to chat with my friends online. Speaking about my Sunday afternoons, they are calm. I often watch a movie or read a book. Sometimes I go for a walk with my family if the weather is nice. Actually, my attitude to planning free time is positive. I make a simple to-do list every day. It helps me plan my free time. That's all I want to tell you about my free time." },
+            { topic: "Films & Cinema", text: "I'm going to give a talk about films. Well, modern teenagers enjoy action and films. They want to get new emotions. Personally, I prefer watching films on the Internet because it's cheap and comfortable. You can watch any film anytime. Actually, I recently saw 'Wednesday'. It was about a girl from a magic school. Well, my attitude to watching films is very positive. Films give us new emotions and develop our imagination. That's all I want to tell you about films." },
+            { topic: "Pocket Money", text: "I'm going to give a talk about pocket money. Well, pocket money is important for teenagers because it teaches them to manage finances. They learn to save, plan and make choices. Personally, I usually get about 500 roubles per week from my parents. Sometimes I get extra money for helping with housework. Actually, I spend my pocket money on snacks, toys and books. Sometimes I save for a bigger purchase. Well, my attitude to earning pocket money is very positive. It gives independence and develops skills important for the future. That's all I want to tell you about pocket money." },
+            { topic: "School Homework", text: "I'm going to give a talk about school homework. Well, I usually spend two hours on doing my homework every day. Sometimes it's more when I have tests or projects. To be honest, I usually start with difficult subjects. They need a fresh mind. I think schoolchildren should be given less homework, especially at weekends. Much homework makes us tired and stressed. Speaking about my attitude to school homework, it is positive. I understand why I need it. The best homework is when we do projects or presentations. That's all I want to tell you about school homework." },
+            { topic: "TV vs Internet", text: "I'm going to give a talk about TV. Well, people spend time watching TV to get news, watch sports or relax after work. TV offers many channels with different programmes. Actually, most teenagers prefer browsing the Internet because it's interactive. They choose what to watch and when. To be honest, there is a TV programme I really like. It's called 'The Voice' where singers compete. Well, my attitude to watching TV as a way to spend free time is positive. It is a great way to spend free time with my family sitting together in the living room and watching our favourite programmes. That's all I want to tell you about TV." },
+            { topic: "TV Popularity with Teens", text: "I'm going to give a talk about TV. Well, watching TV is not a popular pastime with most teenagers today because they have the Internet. They can watch any video they want everywhere. I personally watch TV about two or three hours a week, mostly at weekends. I don't have much free time. Actually, the most popular TV programme within my family is the news and some cooking shows. My mum loves cooking, so we watch them together sometimes. Well, my attitude to TV is positive. It is a great way to spend free time with my family sitting together in the living room and watching our favourite programmes. That's all I want to tell you about TV." },
+            { topic: "Change in School Life", text: "I'm going to give a talk about my school. Well, what I like most about my school is the teachers. They are kind and helpful. To be honest, the most difficult weekday for me is Wednesday because I have seven lessons. After school I go to musical school and have two lessons there. Then I do my homework. Actually, what I would like to change in my school is the timetable. I would like to have less lessons and more free time. Well, my attitude to my school life is positive. I have many friends who are helpful and funny. That's all I want to tell you about my school." },
+            { topic: "Learning Foreign Languages", text: "I'm going to give a talk about learning foreign languages. Well, lots of people learn foreign languages nowadays because it helps in work and travel. English is the global language of communication and technology. Personally, I have chosen to do the English exam this year because I need it for my future job. I want to be an IT specialist. Actually, to prepare for my English exam, I did grammar exercises, listened to podcasts. Also, I watched videos in English. Well, my attitude to learning foreign languages is positive. I feel happy when I understand a song or a video in English. That's all I want to tell you about learning foreign languages." },
+            { topic: "Healthy Lifestyle Popular", text: "I'm going to give a talk about keeping fit. Well, a healthy lifestyle is popular nowadays because people want to live longer and feel better. Personally, to keep fit, I do sport every day. I also eat fruits and vegetables every day. Actually, in my region, popular sports activities among teenagers are football and basketball in summer. Also, they go skating in winter. Well, my attitude to a healthy lifestyle is very positive. I feel more energetic when I am healthy. I believe that a healthy body helps me have a healthy mind. That's all I want to tell you about keeping fit." },
+            { topic: "Internet & Dangers", text: "I'm going to give a talk about the Internet. Well, today's teenagers use the Internet so much because it gives entertainment, information and communication. They study online, watch videos and play games. Actually, the Internet makes long-distance communication extremely easy. I can talk to my friend who lives in another city for free. However, teenagers can face dangers like cyberbullying, fake news and online scams. There is also a risk of spending too much time online and losing real-life communication. Well, my attitude to the Internet is positive. I try to balance online and offline activities. That's all I want to tell you about the Internet." },
+            { topic: "My Best Friend", text: "I'm going to give a talk about my best friend. Well, people need friends for support, fun and sharing feelings. Friends can give support and make sad moments happier. Personally, I have known my best friend for seven years. We met at school. What we enjoy doing together is doing sport. Sometimes we study together for exams or go to a cafe. Well, my attitude to friendship is positive. Friends help you become better. That's all I want to tell you about my best friend." },
+            { topic: "Place Where I Live", text: "I'm going to give a talk about the place where I live. Well, my city is famous for Peter the First. He built first Russian fleet here. To tell the truth, my favourite place in my city is park Dinamo. I like it because there is beautiful nature. Moreover, I like doing sport there. Actually, after leaving school, I am going to move to a bigger city like Moscow or Kazan and enter a university. There are more job and study opportunities there. Well, my attitude to my city is positive. I think it is developing and getting better. That's all I want to tell you about the place where I live." },
+            { topic: "Household Chores", text: "I'm going to give a talk about household chores. I think sharing household chores is important because it teaches responsibility. Everyone in the family should keep the house clean. Well, in my family I wash dishes and take out the rubbish. My mum cooks and cleans the rooms, and my dad does the shopping. Personally, I like watering plants. I like watering the plants. I dislike mopping the floor because I'm always wet. To tell the truth, my attitude to ignoring household chores is very negative. It's unfair to the rest of the family. That's all I want to tell you about household chores." }
+        ];
+
+        // ---------- состояние ----------
+        let learnedSet = new Set();          // индексы выученных монологов
+        let currentIndex = 0;               // отображаемый монолог
+
+        // DOM-ссылки
+        const topicTag = document.getElementById('topicTag');
+        const monologueText = document.getElementById('monologueText');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const hintText = document.getElementById('hintText');
+        const progressLabel = document.getElementById('progressLabel');
+        const progressFill = document.getElementById('progressFill');
+        const percentLabel = document.getElementById('percentLabel');
+
+        const newBtn = document.getElementById('newMonologueBtn');
+        const markBtn = document.getElementById('markLearnedBtn');
+        const resetBtn = document.getElementById('resetProgressBtn');
+
+        // ---------- вспомогательные функции ----------
+        function updateUI() {
+            // обновить счет, прогресс
+            const learnedCount = learnedSet.size;
+            const total = monologues.length;
+            scoreDisplay.textContent = learnedCount;
+            progressLabel.textContent = `${learnedCount} / ${total}`;
+            const percent = total === 0 ? 0 : Math.round((learnedCount / total) * 100);
+            progressFill.style.width = percent + '%';
+            percentLabel.textContent = percent + '%';
+
+            // отобразить текущий монолог
+            const m = monologues[currentIndex];
+            topicTag.textContent = m.topic;
+            monologueText.textContent = m.text;
+
+            // подсказка: если выучен — показываем
+            const isLearned = learnedSet.has(currentIndex);
+            if (isLearned) {
+                hintText.innerHTML = `✅ Этот монолог уже отмечен как <strong>выученный</strong>. Отлично!`;
+            } else {
+                hintText.innerHTML = `📘 Читайте и запоминайте. Нажмите «Выучено +1», когда готовы.`;
+            }
+
+            // красивая анимация (перезапуск)
+            const card = document.getElementById('monologueCard');
+            card.classList.remove('fade-in');
+            void card.offsetWidth; // рефлоу
+            card.classList.add('fade-in');
+        }
+
+        // показать случайный монолог (не выученный, если есть)
+        function showRandomMonologue() {
+            const total = monologues.length;
+            const learnedCount = learnedSet.size;
+
+            // если все выучены — показываем любой (с подсказкой)
+            if (learnedCount === total) {
+                currentIndex = Math.floor(Math.random() * total);
+                hintText.innerHTML = '🎉 Поздравляем! ВСЕ монологи выучены! Можете повторить любой.';
+                updateUI();
+                return;
+            }
+
+            // ищем невыученный
+            const unlearnedIndices = [];
+            for (let i = 0; i < total; i++) {
+                if (!learnedSet.has(i)) unlearnedIndices.push(i);
+            }
+
+            if (unlearnedIndices.length === 0) {
+                // на всякий случай
+                currentIndex = Math.floor(Math.random() * total);
+            } else {
+                const randomIdx = unlearnedIndices[Math.floor(Math.random() * unlearnedIndices.length)];
+                currentIndex = randomIdx;
+            }
+            updateUI();
+        }
+
+        // отметить текущий как выученный
+        function markCurrentLearned() {
+            if (learnedSet.has(currentIndex)) {
+                hintText.innerHTML = `⚠️ Этот монолог уже был отмечен. Попробуйте другой.`;
+                return;
+            }
+            learnedSet.add(currentIndex);
+            updateUI();
+            // авто-переход к следующему невыученному через 0.5 сек (приятно)
+            setTimeout(() => {
+                showRandomMonologue();
+            }, 400);
+        }
+
+        // сброс прогресса
+        function resetProgress() {
+            if (learnedSet.size === 0) {
+                hintText.innerHTML = 'Прогресс и так пуст. Начните учить монологи!';
+                return;
+            }
+            learnedSet.clear();
+            // показываем случайный (первый попавшийся)
+            currentIndex = Math.floor(Math.random() * monologues.length);
+            updateUI();
+            hintText.innerHTML = '🔄 Прогресс сброшен. Начинаем заново!';
+        }
+
+        // ---------- инициализация ----------
+        function init() {
+            // берем случайный монолог для старта
+            currentIndex = Math.floor(Math.random() * monologues.length);
+            updateUI();
+
+            // обработчики
+            newBtn.addEventListener('click', showRandomMonologue);
+            markBtn.addEventListener('click', markCurrentLearned);
+            resetBtn.addEventListener('click', resetProgress);
+        }
+
+        init();
+    })();
+</script>
+
+</body>
+</html>
